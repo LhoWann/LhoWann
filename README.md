@@ -2,11 +2,6 @@
   <img src="banner.svg" width="100%" alt="Muhammad Ridwan Banner" />
 </p>
 
-<h3 align="center">Biomedical Machine Learning Researcher</h3>
-<p align="center">
-  Medical Computer Vision &bull; Cross-Site Generalization &bull; Clinical AI
-</p>
-
 <p align="center">
   <a href="https://www.linkedin.com/in/muhammad-ridwan-b95994313">
     <img src="https://img.shields.io/badge/LinkedIn-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white" alt="LinkedIn" />
@@ -20,9 +15,7 @@
 
 ### About
 
-I am **Muhammad Ridwan**, an undergraduate researcher working on biomedical machine learning and medical computer vision. My work focuses on building reliable models for clinical imaging, with particular interest in **background shortcuts**, **domain shift**, and **cross-laboratory generalization**.
-
-> Open to **remote paid research internships**, **part-time ML engineering**, and **research collaborations**.
+I am **Muhammad Ridwan**, a Data Science undergraduate with research interests in applied machine learning and biomedical AI. My recent work focuses on model reliability in clinical imaging, including **background shortcuts**, **domain shift**, and **cross-laboratory generalization**.
 
 ---
 
