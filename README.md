@@ -22,6 +22,12 @@ We trained models on images from Italy and tested them, without fine-tuning, on 
 
 My part: code, experiments, writing and revisions. [Full results](https://github.com/LhoWann/cross-site-generalization-all-cell-classification/blob/main/docs/RESULTS.md)
 
+## Open source
+
+**[CubeK pull request #1448](https://github.com/tracel-ai/cubek/pull/1448)** · open, waiting for review
+
+CubeK provides the GPU kernels of Burn, a deep learning framework in Rust. I [reported](https://github.com/tracel-ai/cubek/issues/1445) that some convolution gradients came out partly zero, traced the cause to bounds checks applied to the wrong axes, and backported the existing fix to the 0.3 release with a regression test. On my GPU, wrong results went from 107 of 200 runs to none.
+
 ## Tools
 
 Used in the projects above: Python, PyTorch, PyTorch Lightning, timm, Hugging Face Hub, OpenCV, scikit-learn, pandas, SciPy.
