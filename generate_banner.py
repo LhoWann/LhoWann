@@ -15,9 +15,9 @@ THEMES = {
         "border_op": "0.08",
         "grid": "#e2e8f0",
         "grid_op": "0.04",
-        "kicker": "#94a3b8",
-        "name": "#f8fafc",
-        "subtitle": "#94a3b8",
+        "kicker_fill": "#94a3b8",
+        "name_fill": "#f8fafc",
+        "subtitle_fill": "#94a3b8",
         "accent": "#6366f1",
         "ring": "#cbd5e1",
         "ring_op": "0.10",
@@ -31,9 +31,9 @@ THEMES = {
         "border_op": "0.08",
         "grid": "#0f172a",
         "grid_op": "0.04",
-        "kicker": "#475569",
-        "name": "#0f172a",
-        "subtitle": "#475569",
+        "kicker_fill": "#475569",
+        "name_fill": "#0f172a",
+        "subtitle_fill": "#475569",
         "accent": "#4f46e5",
         "ring": "#0f172a",
         "ring_op": "0.08",
@@ -91,10 +91,10 @@ SVG_TEMPLATE = Template("""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 
   <rect x="0.5" y="0.5" width="899" height="219" rx="11.5" fill="none" stroke="$border" stroke-opacity="$border_op" />
 
   <!-- Editorial typography -->
-  <text x="52" y="62" class="mono" font-size="11" font-weight="600" letter-spacing="2.2" fill="$kicker">$kicker</text>
-  <text x="50" y="116" class="sans" font-size="42" font-weight="700" letter-spacing="-0.8" fill="$name">$name</text>
-  <rect x="52" y="132" width="40" height="2" rx="1" fill="$accent" />
-  <text x="52" y="162" class="sans" font-size="14.5" font-weight="400" fill="$subtitle">$subtitle</text>
+  <text x="52" y="58" class="mono" font-size="28" font-weight="600" letter-spacing="1" fill="${kicker_fill}">$kicker</text>
+  <text x="50" y="121" class="sans" font-size="62" font-weight="700" letter-spacing="-1.2" fill="${name_fill}">$name</text>
+  <rect x="52" y="142" width="56" height="3" rx="1.5" fill="$accent" />
+  <text x="52" y="188" class="sans" font-size="30" font-weight="400" fill="${subtitle_fill}">$subtitle</text>
 </svg>
 """)
 

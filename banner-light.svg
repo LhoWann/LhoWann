@@ -47,8 +47,8 @@
   <rect x="0.5" y="0.5" width="899" height="219" rx="11.5" fill="none" stroke="#0f172a" stroke-opacity="0.08" />
 
   <!-- Editorial typography -->
-  <text x="52" y="62" class="mono" font-size="11" font-weight="600" letter-spacing="2.2" fill="#475569">DATA SCIENCE UNDERGRADUATE</text>
-  <text x="50" y="116" class="sans" font-size="42" font-weight="700" letter-spacing="-0.8" fill="#0f172a">Muhammad Ridwan</text>
-  <rect x="52" y="132" width="40" height="2" rx="1" fill="#4f46e5" />
-  <text x="52" y="162" class="sans" font-size="14.5" font-weight="400" fill="#475569">Applied Machine Learning · Biomedical AI</text>
+  <text x="52" y="58" class="mono" font-size="28" font-weight="600" letter-spacing="1" fill="#475569">DATA SCIENCE UNDERGRADUATE</text>
+  <text x="50" y="121" class="sans" font-size="62" font-weight="700" letter-spacing="-1.2" fill="#0f172a">Muhammad Ridwan</text>
+  <rect x="52" y="142" width="56" height="3" rx="1.5" fill="#4f46e5" />
+  <text x="52" y="188" class="sans" font-size="30" font-weight="400" fill="#475569">Applied Machine Learning · Biomedical AI</text>
 </svg>
