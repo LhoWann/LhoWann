@@ -2,152 +2,115 @@ from html import escape
 from pathlib import Path
 from string import Template
 
-ROLE_LABEL = "DATA SCIENCE & MACHINE LEARNING"
+KICKER = "DATA SCIENCE UNDERGRADUATE"
 NAME = "Muhammad Ridwan"
-TAGLINE = "Applied Machine Learning  ·  Biomedical AI Research"
+SUBTITLE = "Applied Machine Learning  ·  Biomedical AI"
 
-SVG_TEMPLATE = Template("""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 250" width="900" height="250" role="img" aria-label="$name, $role_label. $tagline">
+THEMES = {
+    "banner-dark.svg": {
+        "bg0": "#0b0f17",
+        "bg1": "#111827",
+        "border": "#ffffff",
+        "border_op": "0.08",
+        "grid": "#e2e8f0",
+        "grid_op": "0.04",
+        "kicker": "#94a3b8",
+        "name": "#f8fafc",
+        "subtitle": "#94a3b8",
+        "accent": "#6366f1",
+        "ring": "#cbd5e1",
+        "ring_op": "0.10",
+        "ring_accent_op": "0.35",
+        "dot": "#818cf8",
+    },
+    "banner-light.svg": {
+        "bg0": "#ffffff",
+        "bg1": "#f8fafc",
+        "border": "#0f172a",
+        "border_op": "0.08",
+        "grid": "#0f172a",
+        "grid_op": "0.04",
+        "kicker": "#475569",
+        "name": "#0f172a",
+        "subtitle": "#475569",
+        "accent": "#4f46e5",
+        "ring": "#0f172a",
+        "ring_op": "0.08",
+        "ring_accent_op": "0.28",
+        "dot": "#4f46e5",
+    },
+}
+
+SVG_TEMPLATE = Template("""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 220" width="900" height="220" role="img" aria-label="$name, $kicker. $subtitle">
   <defs>
-    <!-- Deep obsidian slate background -->
     <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0%" stop-color="#070a12" />
-      <stop offset="55%" stop-color="#0c1220" />
-      <stop offset="100%" stop-color="#111827" />
+      <stop offset="0%" stop-color="$bg0" />
+      <stop offset="100%" stop-color="$bg1" />
     </linearGradient>
 
-    <!-- Subtle ambient glows -->
-    <radialGradient id="glowIndigo" cx="755" cy="125" r="220" gradientUnits="userSpaceOnUse">
-      <stop offset="0%" stop-color="#6366f1" stop-opacity="0.28" />
-      <stop offset="55%" stop-color="#6366f1" stop-opacity="0.06" />
-      <stop offset="100%" stop-color="#6366f1" stop-opacity="0" />
-    </radialGradient>
-    <radialGradient id="glowAmber" cx="80" cy="250" r="250" gradientUnits="userSpaceOnUse">
-      <stop offset="0%" stop-color="#f59e0b" stop-opacity="0.08" />
-      <stop offset="100%" stop-color="#f59e0b" stop-opacity="0" />
-    </radialGradient>
-
-    <!-- Precision grid fading out -->
-    <pattern id="grid" width="28" height="28" patternUnits="userSpaceOnUse">
-      <path d="M28 0H0V28" fill="none" stroke="#e2e8f0" stroke-opacity="0.045" stroke-width="0.75" />
+    <pattern id="grid" width="24" height="24" patternUnits="userSpaceOnUse">
+      <path d="M24 0H0V24" fill="none" stroke="$grid" stroke-opacity="$grid_op" stroke-width="0.75" />
     </pattern>
-    <radialGradient id="gridFade" cx="755" cy="125" r="440" gradientUnits="userSpaceOnUse">
-      <stop offset="0%" stop-color="#ffffff" stop-opacity="1" />
-      <stop offset="100%" stop-color="#ffffff" stop-opacity="0" />
-    </radialGradient>
+
+    <linearGradient id="gridFade" x1="0.35" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0" />
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="1" />
+    </linearGradient>
     <mask id="gridMask">
-      <rect width="900" height="250" fill="url(#gridFade)" />
+      <rect width="900" height="220" fill="url(#gridFade)" />
     </mask>
 
-    <linearGradient id="nameFill" x1="0" y1="0" x2="1" y2="0">
-      <stop offset="0%" stop-color="#f8fafc" />
-      <stop offset="100%" stop-color="#cbd5e1" />
-    </linearGradient>
-    <linearGradient id="accentLine" x1="0" y1="0" x2="1" y2="0">
-      <stop offset="0%" stop-color="#818cf8" />
-      <stop offset="60%" stop-color="#a78bfa" />
-      <stop offset="100%" stop-color="#f59e0b" />
-    </linearGradient>
-
     <clipPath id="card">
-      <rect width="900" height="250" rx="14" />
+      <rect width="900" height="220" rx="12" />
     </clipPath>
   </defs>
 
   <style>
     .sans { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Inter', Helvetica, Arial, sans-serif; }
     .mono { font-family: 'SF Mono', 'Cascadia Code', 'JetBrains Mono', Consolas, 'Courier New', monospace; }
-    .rise { animation: rise 0.8s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
-    .d1 { animation-delay: 0.08s; }
-    .d2 { animation-delay: 0.2s; }
-    .d3 { animation-delay: 0.32s; }
-    @keyframes rise {
-      from { opacity: 0; transform: translateY(8px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-    @media (prefers-reduced-motion: reduce) {
-      .rise { animation: none; }
-    }
   </style>
 
   <g clip-path="url(#card)">
-    <rect width="900" height="250" fill="url(#bg)" />
-    <rect width="900" height="250" fill="url(#grid)" mask="url(#gridMask)" />
-    <rect width="900" height="250" fill="url(#glowAmber)" />
-    <rect width="900" height="250" fill="url(#glowIndigo)" />
+    <rect width="900" height="220" fill="url(#bg)" />
+    <rect width="900" height="220" fill="url(#grid)" mask="url(#gridMask)" />
 
-    <!-- Geometric precision rings (right visual) -->
+    <!-- Minimal geometric scientific mark (static, crisp) -->
     <g fill="none">
-      <circle cx="755" cy="125" r="150" stroke="#ffffff" stroke-opacity="0.035" />
-      <circle cx="755" cy="125" r="112" stroke="#ffffff" stroke-opacity="0.075" />
-      <circle cx="755" cy="125" r="76" stroke="#818cf8" stroke-opacity="0.32" stroke-dasharray="2 7">
-        <animateTransform attributeName="transform" type="rotate" from="0 755 125" to="360 755 125" dur="65s" repeatCount="indefinite" />
-      </circle>
-      <circle cx="755" cy="125" r="40" stroke="#ffffff" stroke-opacity="0.10" />
-
-      <!-- Crosshair axes -->
-      <line x1="620" y1="125" x2="890" y2="125" stroke="#ffffff" stroke-opacity="0.04" />
-      <line x1="755" y1="10" x2="755" y2="240" stroke="#ffffff" stroke-opacity="0.04" />
-
-      <!-- Rotating arc -->
-      <circle cx="755" cy="125" r="112" stroke="#818cf8" stroke-opacity="0.65" stroke-width="1.5" stroke-linecap="round" stroke-dasharray="70 634">
-        <animateTransform attributeName="transform" type="rotate" from="0 755 125" to="360 755 125" dur="16s" repeatCount="indefinite" />
-      </circle>
+      <circle cx="760" cy="110" r="118" stroke="$ring" stroke-opacity="$ring_op" stroke-width="1" />
+      <circle cx="760" cy="110" r="82" stroke="$accent" stroke-opacity="$ring_accent_op" stroke-width="1" stroke-dasharray="3 6" />
+      <circle cx="760" cy="110" r="46" stroke="$ring" stroke-opacity="$ring_op" stroke-width="1" />
+      <line x1="620" y1="110" x2="900" y2="110" stroke="$ring" stroke-opacity="$ring_op" stroke-width="0.75" />
+      <line x1="760" y1="0" x2="760" y2="220" stroke="$ring" stroke-opacity="$ring_op" stroke-width="0.75" />
+      <circle cx="760" cy="110" r="3.5" fill="$dot" />
+      <circle cx="842" cy="110" r="2.5" fill="$dot" fill-opacity="0.7" />
+      <circle cx="760" cy="64" r="2" fill="$ring" fill-opacity="0.45" />
     </g>
-
-    <!-- Orbiting nodes -->
-    <g>
-      <circle cx="831" cy="125" r="3.5" fill="#a5b4fc" />
-      <animateTransform attributeName="transform" type="rotate" from="0 755 125" to="360 755 125" dur="20s" repeatCount="indefinite" />
-    </g>
-    <g>
-      <circle cx="643" cy="125" r="2.8" fill="#f59e0b" />
-      <animateTransform attributeName="transform" type="rotate" from="360 755 125" to="0 755 125" dur="32s" repeatCount="indefinite" />
-    </g>
-    <g>
-      <circle cx="755" cy="85" r="2.2" fill="#e2e8f0" fill-opacity="0.85" />
-      <animateTransform attributeName="transform" type="rotate" from="0 755 125" to="360 755 125" dur="11s" repeatCount="indefinite" />
-    </g>
-
-    <!-- Core pulse -->
-    <circle cx="755" cy="125" r="12" fill="#f59e0b" fill-opacity="0.14">
-      <animate attributeName="r" values="10;18;10" dur="4.5s" repeatCount="indefinite" />
-      <animate attributeName="fill-opacity" values="0.2;0.03;0.2" dur="4.5s" repeatCount="indefinite" />
-    </circle>
-    <circle cx="755" cy="125" r="4.5" fill="#f59e0b" />
   </g>
 
-  <!-- Hairline border -->
-  <rect x="0.5" y="0.5" width="899" height="249" rx="13.5" fill="none" stroke="#ffffff" stroke-opacity="0.09" />
+  <rect x="0.5" y="0.5" width="899" height="219" rx="11.5" fill="none" stroke="$border" stroke-opacity="$border_op" />
 
-  <!-- Editorial Typography -->
-  <g class="rise d1">
-    <rect x="56" y="76" width="20" height="1.5" fill="#818cf8" />
-    <text x="86" y="81" class="mono" font-size="11.5" font-weight="600" letter-spacing="2.4" fill="#818cf8">$role_label</text>
-  </g>
-
-  <text x="54" y="136" class="sans rise d2" font-size="44" font-weight="700" letter-spacing="-0.8" fill="url(#nameFill)">$name</text>
-
-  <rect x="56" y="154" width="56" height="2.5" rx="1.25" fill="url(#accentLine)" class="rise d3" />
-
-  <text x="56" y="188" class="sans rise d3" font-size="15" font-weight="400" fill="#94a3b8">$tagline</text>
+  <!-- Editorial typography -->
+  <text x="52" y="68" class="mono" font-size="11" font-weight="600" letter-spacing="2.2" fill="$kicker">$kicker</text>
+  <text x="50" y="122" class="sans" font-size="42" font-weight="700" letter-spacing="-0.8" fill="$name">$name</text>
+  <rect x="52" y="138" width="40" height="2" rx="1" fill="$accent" />
+  <text x="52" y="168" class="sans" font-size="14.5" font-weight="400" fill="$subtitle">$subtitle</text>
 </svg>
 """)
 
 
-def create_github_banner(output_svg=None):
-    if output_svg is None:
-        output_svg = Path(__file__).parent / "banner.svg"
-    svg_content = SVG_TEMPLATE.substitute(
-        role_label=escape(ROLE_LABEL),
-        name=escape(NAME),
-        tagline=escape(TAGLINE),
-    )
-
-    with open(output_svg, "w", encoding="utf-8") as f:
-        f.write(svg_content)
-
-    print(f"Banner SVG generated: {output_svg}")
+def generate_banners():
+    base = Path(__file__).parent
+    for filename, colors in THEMES.items():
+        svg = SVG_TEMPLATE.substitute(
+            kicker=escape(KICKER),
+            name=escape(NAME),
+            subtitle=escape(SUBTITLE),
+            **colors,
+        )
+        out = base / filename
+        out.write_text(svg, encoding="utf-8")
+        print(f"Generated: {out}")
 
 
 if __name__ == "__main__":
-    create_github_banner()
+    generate_banners()
