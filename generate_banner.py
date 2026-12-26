@@ -3,8 +3,9 @@ from pathlib import Path
 from string import Template
 
 KICKER = "DATA SCIENCE UNDERGRADUATE"
+KICKER_ARIA = "Data Science Undergraduate"
 NAME = "Muhammad Ridwan"
-SUBTITLE = "Applied Machine Learning  ·  Biomedical AI"
+SUBTITLE = "Applied Machine Learning · Biomedical AI"
 
 THEMES = {
     "banner-dark.svg": {
@@ -41,7 +42,7 @@ THEMES = {
     },
 }
 
-SVG_TEMPLATE = Template("""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 220" width="900" height="220" role="img" aria-label="$name, $kicker. $subtitle">
+SVG_TEMPLATE = Template("""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 220" width="900" height="220" role="img" aria-label="$name, $kicker_aria. $subtitle">
   <defs>
     <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
       <stop offset="0%" stop-color="$bg0" />
@@ -79,7 +80,7 @@ SVG_TEMPLATE = Template("""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 
       <circle cx="760" cy="110" r="118" stroke="$ring" stroke-opacity="$ring_op" stroke-width="1" />
       <circle cx="760" cy="110" r="82" stroke="$accent" stroke-opacity="$ring_accent_op" stroke-width="1" stroke-dasharray="3 6" />
       <circle cx="760" cy="110" r="46" stroke="$ring" stroke-opacity="$ring_op" stroke-width="1" />
-      <line x1="620" y1="110" x2="900" y2="110" stroke="$ring" stroke-opacity="$ring_op" stroke-width="0.75" />
+      <line x1="642" y1="110" x2="878" y2="110" stroke="$ring" stroke-opacity="$ring_op" stroke-width="0.75" />
       <line x1="760" y1="0" x2="760" y2="220" stroke="$ring" stroke-opacity="$ring_op" stroke-width="0.75" />
       <circle cx="760" cy="110" r="3.5" fill="$dot" />
       <circle cx="842" cy="110" r="2.5" fill="$dot" fill-opacity="0.7" />
@@ -90,10 +91,10 @@ SVG_TEMPLATE = Template("""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 
   <rect x="0.5" y="0.5" width="899" height="219" rx="11.5" fill="none" stroke="$border" stroke-opacity="$border_op" />
 
   <!-- Editorial typography -->
-  <text x="52" y="68" class="mono" font-size="11" font-weight="600" letter-spacing="2.2" fill="$kicker">$kicker</text>
-  <text x="50" y="122" class="sans" font-size="42" font-weight="700" letter-spacing="-0.8" fill="$name">$name</text>
-  <rect x="52" y="138" width="40" height="2" rx="1" fill="$accent" />
-  <text x="52" y="168" class="sans" font-size="14.5" font-weight="400" fill="$subtitle">$subtitle</text>
+  <text x="52" y="62" class="mono" font-size="11" font-weight="600" letter-spacing="2.2" fill="$kicker">$kicker</text>
+  <text x="50" y="116" class="sans" font-size="42" font-weight="700" letter-spacing="-0.8" fill="$name">$name</text>
+  <rect x="52" y="132" width="40" height="2" rx="1" fill="$accent" />
+  <text x="52" y="162" class="sans" font-size="14.5" font-weight="400" fill="$subtitle">$subtitle</text>
 </svg>
 """)
 
@@ -103,12 +104,13 @@ def generate_banners():
     for filename, colors in THEMES.items():
         svg = SVG_TEMPLATE.substitute(
             kicker=escape(KICKER),
+            kicker_aria=escape(KICKER_ARIA),
             name=escape(NAME),
             subtitle=escape(SUBTITLE),
             **colors,
         )
         out = base / filename
-        out.write_text(svg, encoding="utf-8")
+        out.write_text(svg, encoding="utf-8", newline="\n")
         print(f"Generated: {out}")
 
 
