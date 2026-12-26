@@ -6,15 +6,21 @@
 
 I am a Data Science undergraduate at Telkom University Surabaya, Indonesia. I study why models that detect acute lymphoblastic leukemia (ALL) in blood-smear images fail on images from another laboratory.
 
+I am open to part-time and freelance machine learning work now, and to research or full-time roles after I graduate, on-site or remote.
+
 ## Research
 
-**[MorphoMix](https://github.com/LhoWann/MorphoMix)** · first of four authors, paper under review
+**[MorphoMix](https://github.com/LhoWann/MorphoMix)** · first of four authors, paper in submission
 
-Tests whether changing a cell's stain, size and background during training helps a leukemia classifier work on images from other laboratories. It also measures how much of the label can be guessed from the image background alone. We compare it with three published stain-augmentation methods and with DinoBloom, a model pretrained on blood-cell images, using two test sets from other laboratories. [Code and predictions on Zenodo](https://doi.org/10.5281/zenodo.23556034)
+Tests whether changing a cell's stain, size and background during training helps a leukemia classifier work on images from other laboratories. We compare it with three published stain-augmentation methods and with DinoBloom, a model pretrained on blood-cell images.
+
+Main finding: the image background alone, without the cell, predicts the labels of both public test sets (ROC-AUC 0.87 and 0.96, where 0.5 is chance), so a high score there does not prove that a model reads the cell. In the primary analysis, MorphoMix was not significantly better than the other methods. [Code and predictions on Zenodo](https://doi.org/10.5281/zenodo.23556034)
 
 **[Cross-Site Generalization in ALL Cell Classification](https://github.com/LhoWann/cross-site-generalization-all-cell-classification)** · third of five authors, IEEE IBITeC 2026, in press
 
-We trained models on images from Italy and tested them, without fine-tuning, on 10,661 cell images from India. On validation images from the Italian site, every model scored a perfect 1.00 (macro-F1, the F1 score averaged over leukemia and normal cells). On the Indian images, our proposed model fell to 0.55 ± 0.12 over three training runs. The same network without the added augmentations scored 0.56 ± 0.08, so we found no benefit, although three runs could only reveal a large one. The repository includes automated tests and the results of every reported run. [Full results](https://github.com/LhoWann/cross-site-generalization-all-cell-classification/blob/main/docs/RESULTS.md)
+We trained models on images from Italy and tested them, without fine-tuning, on 10,661 cell images from India. On validation images from the Italian site, every model scored a perfect 1.00 (macro-F1, the F1 score averaged over leukemia and normal cells). On the Indian images, our proposed model fell to 0.55 ± 0.12 over three training runs. The same network without the added augmentations scored 0.56 ± 0.08, so we found no benefit, although three runs could only reveal a large one. The repository includes automated tests and the results of every reported run.
+
+My part: code, experiments, writing and revisions. [Full results](https://github.com/LhoWann/cross-site-generalization-all-cell-classification/blob/main/docs/RESULTS.md)
 
 ## Tools
 
@@ -22,4 +28,4 @@ Used in the projects above: Python, PyTorch, PyTorch Lightning, timm, Hugging Fa
 
 ## Contact
 
-[LinkedIn](https://www.linkedin.com/in/muhammad-ridwan-b95994313)
+[muhammadridwanmr@student.telkomuniversity.ac.id](mailto:muhammadridwanmr@student.telkomuniversity.ac.id) · [LinkedIn](https://www.linkedin.com/in/muhammad-ridwan-b95994313)
