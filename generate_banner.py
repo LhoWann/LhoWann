@@ -2,12 +2,12 @@ from html import escape
 from pathlib import Path
 from string import Template
 
-ROLE_LABEL = "ML RESEARCHER & ENGINEER"
+ROLE_LABEL = "BIOMEDICAL MACHINE LEARNING RESEARCHER"
 NAME = "Muhammad Ridwan"
-TAGLINE = "Medical Computer Vision  ·  Cross-Site Generalization  ·  Rust ML Systems"
+TAGLINE = "Medical Computer Vision  ·  Cross-Site Generalization  ·  Clinical AI"
 STATUS = "OPEN TO REMOTE RESEARCH & ML ROLES"
 
-SVG_TEMPLATE = Template("""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 260" width="900" height="260" role="img" aria-label="$name — $role_label. $tagline">
+SVG_TEMPLATE = Template("""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 260" width="900" height="260" role="img" aria-label="$name, $role_label. $tagline">
   <defs>
     <!-- Deep obsidian slate background -->
     <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
@@ -27,7 +27,7 @@ SVG_TEMPLATE = Template("""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 
       <stop offset="100%" stop-color="#f59e0b" stop-opacity="0" />
     </radialGradient>
 
-    <!-- Precision dot-grid fading out -->
+    <!-- Precision grid fading out -->
     <pattern id="grid" width="28" height="28" patternUnits="userSpaceOnUse">
       <path d="M28 0H0V28" fill="none" stroke="#e2e8f0" stroke-opacity="0.045" stroke-width="0.75" />
     </pattern>
@@ -124,7 +124,7 @@ SVG_TEMPLATE = Template("""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 
   <!-- Editorial Typography -->
   <g class="rise d1">
     <rect x="56" y="64" width="20" height="1.5" fill="#818cf8" />
-    <text x="86" y="69" class="mono" font-size="11.5" font-weight="600" letter-spacing="2.8" fill="#818cf8">$role_label</text>
+    <text x="86" y="69" class="mono" font-size="11" font-weight="600" letter-spacing="2.2" fill="#818cf8">$role_label</text>
   </g>
 
   <text x="54" y="124" class="sans rise d2" font-size="44" font-weight="700" letter-spacing="-0.8" fill="url(#nameFill)">$name</text>
