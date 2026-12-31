@@ -18,7 +18,7 @@ Main finding: the image background alone, without the cell, predicts the labels 
 
 My part: method, code, experiments, analysis and first draft. [Code and predictions on Zenodo](https://doi.org/10.5281/zenodo.23556034)
 
-**[Cross-Site Generalization in ALL Cell Classification](https://github.com/LhoWann/cross-site-generalization-all-cell-classification)** · third of five authors, IEEE IBITeC 2026, in press
+**[Cross-Site Generalization in ALL Cell Classification](https://github.com/LhoWann/cross-site-generalization-all-cell-classification)** · third of five authors, published at IEEE IBITeC 2026 ([IEEE Xplore](https://ieeexplore.ieee.org/document/11846940))
 
 We trained models on images from Italy and tested them, without fine-tuning, on 10,661 cell images from India. On validation images from the Italian site, every model scored a perfect 1.00 (macro-F1, the F1 score averaged over leukemia and normal cells). On the Indian images, our proposed model fell to 0.55 ± 0.12 over three training runs. The same network without the added augmentations scored 0.56 ± 0.08, so we found no benefit, although three runs can only detect a large effect. The repository includes automated tests and the results of every reported run.
 
