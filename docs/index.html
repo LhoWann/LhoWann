@@ -398,13 +398,15 @@ uniform sampler2D line,tone,matte,word;uniform vec2 res,org;uniform vec4 box;uni
 float g(float x,float c,float s){x=(x-c)/s;return exp(-x*x);}
 float dots(vec2 f,float k){vec2 r=vec2(f.x+f.y,f.y-f.x)*.70710678/pitch;float c=.5+.25*(cos(6.2831853*r.x)+cos(6.2831853*r.y));
  float d=k<.5?1.57*k-1.14*k*k:1.-(1.57*(1.-k)-1.14*(1.-k)*(1.-k));float i=clamp((c-1.+d)*pitch/2.2+.5,0.,1.);return mix(i*smoothstep(.0,.07,k),1.,smoothstep(.93,.995,k));}
+// her shading, eased: middle tones get smaller dots, deep shadows turn solid
+float ease(float k){return mix(max(0.,k-.14)*.72,1.,smoothstep(.70,.90,k));}
 void main(){vec2 f=vec2(gl_FragCoord.x,vh-gl_FragCoord.y)+org,u=(f-box.xy)/box.zw;
  float tail=smoothstep(.575,.68,u.y)*(1.-smoothstep(.73,.775,u.y))*smoothstep(.79,.90,u.x)*(1.-smoothstep(.99,1.05,u.x)),loose=g(u.x,.90,.04)*g(u.y,.47,.055),b=1.+w*1.6;
  float dx=tail*(b*(.0085*sin(t*1.05-u.y*8.)+.0035*sin(t*2.1-u.y*17.+u.x*7.))+w*.012)+loose*b*.0045*sin(t*1.6-u.y*20.);
  vec2 q=vec2(u.x-dx,u.y);float in_=step(0.,q.x)*step(q.x,1.22)*step(0.,q.y)*step(q.y,1.);vec2 p=clamp(q,vec2(.001),vec2(1.219,.999))/vec2(1.22,1.);
  float L=texture2D(line,p).r,T=texture2D(tone,p).r,M=texture2D(matte,p).r*in_,y=f.y/res.y;
  float far=length((u-vec2(.53,.56))*vec2(1.,1.777)),bt=max(.12,hero<1.5?max(smoothstep(.34,1.0,far),1.-smoothstep(.02,.34,u.x))*.99+.01:max(smoothstep(.40,.95,far),1.-smoothstep(.30,.44,y)));
- vec2 wd=texture2D(word,f/res).rg;float halo=smoothstep(.10,.30,M),back=max(dots(f,bt),wd.g)*(1.-wd.r),ink=mix(back*(1.-halo),dots(f,T),smoothstep(.42,.58,M));
+ vec2 wd=texture2D(word,f/res).rg;float halo=smoothstep(.10,.30,M),back=max(dots(f,bt),wd.g)*(1.-wd.r),ink=mix(back*(1.-halo),dots(f,ease(T)),smoothstep(.42,.58,M));
  ink=max(ink,smoothstep(.28,.62,L)*in_);gl_FragColor=vec4(vec3(1.-ink),1.);}`;
 // pictures are decoded off the main thread and reach the graphics card one per task, so nothing stutters
 const pic=(n,q=fetch(n+'.webp'))=>q.then(r=>r.ok?r.blob():Promise.reject()).then(b=>createImageBitmap(b,{premultiplyAlpha:'none',colorSpaceConversion:'none'})).catch(()=>{const i=new Image;i.src=n+'.webp';return i.decode().then(()=>i)}),rest=()=>new Promise(r=>setTimeout(r));
@@ -436,8 +438,9 @@ sn.addEventListener('click',()=>{if(calm)return;wind=1;sn.querySelector('.gust')
 const FS2=`precision highp float;uniform sampler2D tex;uniform vec2 res;uniform vec4 box;uniform float pitch,halo;
 float dots(vec2 f,float k){vec2 r=vec2(f.x+f.y,f.y-f.x)*.70710678/pitch;float c=.5+.25*(cos(6.2831853*r.x)+cos(6.2831853*r.y));float d=k<.5?1.57*k-1.14*k*k:1.-(1.57*(1.-k)-1.14*(1.-k)*(1.-k));float i=clamp((c-1.+d)*pitch/2.2+.5,0.,1.);return mix(i*smoothstep(.0,.07,k),1.,smoothstep(.93,.995,k));}
 float pl(vec2 q,float i){return texture2D(tex,vec2((clamp(q.x,.0015,.9985)+i)/3.,clamp(q.y,.001,.999))).r;}
+float ease(float k){return mix(max(0.,k-.14)*.72,1.,smoothstep(.58,.80,k));}
 void main(){vec2 f=vec2(gl_FragCoord.x,res.y-gl_FragCoord.y),q=(f-box.xy)/box.zw;if(q.x<0.||q.x>1.||q.y<0.||q.y>1.){gl_FragColor=vec4(0.);return;}
- float M=pl(q,2.),L=smoothstep(.28,.62,pl(q,0.)),in_=smoothstep(.47,.53,M),a=max(smoothstep(.47,.53,M+halo),L),ink=max(dots(f,pl(q,1.))*in_,L);gl_FragColor=vec4(vec3(1.-ink)*a,a);}`;
+ float M=pl(q,2.),L=smoothstep(.28,.62,pl(q,0.)),in_=smoothstep(.47,.53,M),a=max(smoothstep(.47,.53,M+halo),L),ink=max(dots(f,ease(pl(q,1.)))*in_,L);gl_FragColor=vec4(vec3(1.-ink)*a,a);}`;
 // the size of each drawing
 const FIG={slide:[1150,1146],scope:[1250,1110],type:[1250,1143],point:[1250,1237],run:[900,1372],back:[800,1255],sleep:[1250,943],wave:[560,1229],chibi:[700,1017],f3:[960,1284],f4:[960,1284],f5:[960,390],f6:[960,1284],f7:[960,1284]},figs={};
 let pc,pg;const press=()=>{if(pg===undefined)try{pc=document.createElement('canvas');const g=pc.getContext('webgl',{alpha:true,antialias:false});pg={gl:g,u:program(g,FS2)};pc.addEventListener('webglcontextlost',()=>{pg=null})}catch{pg=null}return pg};
