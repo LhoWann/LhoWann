@@ -4,11 +4,11 @@ I am a Data Science undergraduate at Telkom University Surabaya, Indonesia. I st
 
 I am open to part-time and freelance machine learning work now, and to research or full-time roles after I graduate, on-site or remote.
 
-**[Read the manga version](https://lhowann.github.io/LhoWann/)**, with a cell-spotting game and a live MorphoMix demo. Read the panels right to left.
+**[Read the manga version](https://lhowann.github.io/LhoWann/)**, with a cell-spotting game and a live stain demo. Read the panels right to left.
 
 <a href="https://lhowann.github.io/LhoWann/"><img src="manga.webp" width="100%" alt="Two manga pages, read right to left: she lifts a glass slide to the light, looks through a microscope, finds one leukemic cell among many, and leaves the diagnosis to a doctor"></a>
 
-<sub>Cells in colour are real: [C-NMC 2019](https://doi.org/10.7937/tcia.2019.dc64i46r) (CC BY 3.0) and [Bodzas et al. 2023](https://doi.org/10.6084/m9.figshare.22680517) (CC0), recoloured by MorphoMix with [MLL23](https://doi.org/10.5281/zenodo.14277609) stain statistics (CC BY 4.0).</sub>
+<sub>Cells in colour are real: [C-NMC 2019](https://doi.org/10.7937/tcia.2019.dc64i46r) (CC BY 3.0) and [Bodzas et al. 2023](https://doi.org/10.6084/m9.figshare.22680517) (CC0), recoloured with [MLL23](https://doi.org/10.5281/zenodo.14277609) stain statistics (CC BY 4.0).</sub>
 
 ## Research
 

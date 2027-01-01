@@ -56,8 +56,8 @@ p,dl,dd{margin:0}p{max-width:60ch}a{color:inherit;text-underline-offset:4px}canv
 @media(prefers-reduced-motion:reduce){#open{display:none}}@media print{#open,#nav{display:none}}
 </style>
 <div id="open" aria-hidden="true"><i style="left:84%"></i><i style="left:61%;animation-delay:.04s"></i><i style="left:38%;animation-delay:.08s"></i><i style="left:15%;animation-delay:.12s"></i><i style="left:-10%;animation-delay:.16s"></i></div>
-<nav id="nav" aria-label="Page"><a class="lt me" href="#top"><span>lhowann</span></a><div class="ls"><i class="pen" aria-hidden="true"></i><a href="#scope"><span>Scope</span></a><a href="#paper"><span>Paper</span></a><a href="#morphomix"><span>MorphoMix</span></a><a href="#game"><span>Game</span></a><a href="#projects"><span>Projects</span></a><a href="#contact"><span>Contact</span></a></div><button class="mb" id="mb" type="button" aria-haspopup="dialog"><span>Menu</span></button><div class="far" aria-hidden="true"><i></i></div></nav>
-<dialog id="idx" aria-label="Menu"><ol class="lt"><li><a href="#scope"><span>Scope</span></a></li><li><a href="#paper"><span>Paper</span></a></li><li><a href="#morphomix"><span>MorphoMix</span></a></li><li><a href="#game"><span>Game</span></a></li><li><a href="#projects"><span>Projects</span></a></li><li><a href="#contact"><span>Contact</span></a></li></ol><canvas id="idxf" aria-hidden="true"></canvas><button type="button" id="cl">Close</button></dialog>
+<nav id="nav" aria-label="Page"><a class="lt me" href="#top"><span>lhowann</span></a><div class="ls"><i class="pen" aria-hidden="true"></i><a href="#scope"><span>Scope</span></a><a href="#paper"><span>Paper</span></a><a href="#game"><span>Game</span></a><a href="#projects"><span>Projects</span></a><a href="#contact"><span>Contact</span></a></div><button class="mb" id="mb" type="button" aria-haspopup="dialog"><span>Menu</span></button><div class="far" aria-hidden="true"><i></i></div></nav>
+<dialog id="idx" aria-label="Menu"><ol class="lt"><li><a href="#scope"><span>Scope</span></a></li><li><a href="#paper"><span>Paper</span></a></li><li><a href="#game"><span>Game</span></a></li><li><a href="#projects"><span>Projects</span></a></li><li><a href="#contact"><span>Contact</span></a></li></ol><canvas id="idxf" aria-hidden="true"></canvas><button type="button" id="cl">Close</button></dialog>
 
 <style>
 /* only the glyphs that are used: the title, and the sound effects */
@@ -138,7 +138,7 @@ p,dl,dd{margin:0}p{max-width:60ch}a{color:inherit;text-underline-offset:4px}canv
 <p class="b" data-k="oval" data-tip="66,116" style="left:38%;top:66.8%;width:17%">I can only point it out</p>
 <p class="b" data-k="oval" style="left:16.5%;top:69.2%;width:16%">A doctor makes the call</p>
 </div></div>
-<p class="sm" style="margin-top:26px;max-width:none">Cells in colour are real: <a href="https://doi.org/10.7937/tcia.2019.dc64i46r">C-NMC 2019</a> (CC BY 3.0) and <a href="https://doi.org/10.6084/m9.figshare.22680517">Bodzas et al. 2023</a> (CC0), recoloured by MorphoMix with <a href="https://doi.org/10.5281/zenodo.14277609">MLL23</a> stain statistics (CC BY 4.0).</p>
+<p class="sm" style="margin-top:26px;max-width:none">Cells in colour are real: <a href="https://doi.org/10.7937/tcia.2019.dc64i46r">C-NMC 2019</a> (CC BY 3.0) and <a href="https://doi.org/10.6084/m9.figshare.22680517">Bodzas et al. 2023</a> (CC0), recoloured with <a href="https://doi.org/10.5281/zenodo.14277609">MLL23</a> stain statistics (CC BY 4.0).</p>
 <dl class="what"><dt class="lt">Computer vision</dt><dd>Finding, separating and classifying cells in microscope images, where the useful detail is a few pixels wide.</dd><dt class="lt">Machine learning</dt><dd>Training compact networks that still work when data is small, unbalanced, or comes from a different lab.</dd><dt class="lt">Biomedicine</dt><dd>Acute lymphoblastic leukemia is my main case: telling a leukemic blast apart from a healthy cell.</dd></dl>
 </div></section>
 
@@ -175,19 +175,16 @@ p,dl,dd{margin:0}p{max-width:60ch}a{color:inherit;text-underline-offset:4px}canv
 .say>p{margin-top:18px}
 @media(max-width:900px){.demo{grid-template-columns:minmax(0,1fr)}}@media(max-width:560px){.sw{grid-template-columns:minmax(0,1fr)}.sw button+button{border-left:0;border-top:3px solid #000}.sw [aria-pressed=true]+[aria-pressed=true]{border-top-color:#fff}}
 </style>
-<section class="pg" id="morphomix"><div class="in demo rtl">
-<div class="say"><h2>MorphoMix changes everything but the shape</h2>
+<section class="pg" id="stain"><div class="in demo rtl">
+<div class="say"><h2>Everything changes but the shape</h2>
 <p>Every lab stains, magnifies and photographs blood a little differently. A model trained in one lab can end up memorising that lab instead of the disease.</p>
-<p>MorphoMix is the augmentation method I built for my thesis. It finds the cell once, then uses that single mask to give it another lab’s stain, shrink it to field scale and place it on a new smear. Labels are never mixed.</p>
-<p>It learns from labs in New Delhi and Ostrava, borrows stain from Munich, is tuned on cells from Lahore and is tested on Milan and Tehran.</p>
-<p>Ridwan M, Rafif S, Mustaqim T, Nufus RDS. “Background shortcuts in cross-laboratory acute lymphoblastic leukaemia classification: a preliminary benchmark of stain and mask-guided augmentations.” Under review.</p>
-<div class="row" style="margin-top:22px"><a class="btn" href="https://github.com/LhoWann/MorphoMix">Code on GitHub</a></div></div>
+<p>Use the buttons to give one real cell another lab’s stain, shrink it to field scale or place it on a new smear. The shape stays the same, and so does the label.</p></div>
 <div><div class="pair"><figure><canvas id="ca" role="img" aria-label="The original cell on a black background"></canvas><figcaption>Original cell, label: leukemic</figcaption></figure><figure><canvas id="cb" role="img" aria-label="The same cell after the selected changes"></canvas><figcaption>What the model sees</figcaption></figure></div>
 <div class="sw"><button type="button" id="s1" aria-pressed="true"><b class="lt">Restain</b>Nucleus and cytoplasm from another lab</button><button type="button" id="s2" aria-pressed="true"><b class="lt">Rescale</b>Shrink to a wide field of view</button><button type="button" id="s3" aria-pressed="true"><b class="lt">Rebuild</b>Add plasma and red cells</button></div>
 <div class="row"><button class="btn" id="again" type="button">Draw another sample</button><button class="btn w" id="mask" type="button" aria-pressed="false">Show the mask</button></div>
-<p class="sm" style="margin-top:14px">A simplified demo on one real cell from C-NMC 2019. The stains and the smear come from MorphoMix. Size and position are set in your browser.</p></div>
+<p class="sm" style="margin-top:14px">A simplified demo on one real cell from C-NMC 2019. The stains use MLL23 statistics and the smear is synthetic. Size and position are set in your browser.</p></div>
 </div>
-<div class="in strip" tabindex="0" role="group" aria-label="MorphoMix step by step, read right to left"><div class="page" data-h="25">
+<div class="in strip" tabindex="0" role="group" aria-label="The changes step by step, read right to left"><div class="page" data-h="25">
 <canvas id="k1" data-poly="81.5,2 100,2 100,25 80,25" role="img" aria-label="A real leukemic cell on black"></canvas><p class="b n" data-k="box" style="left:88.5%;top:2%;width:9%">One cell</p>
 <canvas id="k2" data-poly="63.5,0 79.3,0 77.8,23 62,23" role="img" aria-label="Its mask in white"></canvas><p class="b n" data-k="box" style="left:68.5%;top:78%;width:8%">One mask</p>
 <canvas id="k3" data-poly="38,2 61.2,2 59.7,25 39.5,25" role="img" aria-label="The cell in another laboratory's stain"></canvas><p class="b n" data-k="box" style="left:42%;top:3%;width:15%">Another lab’s stain</p>
@@ -373,7 +370,7 @@ function chibi(x,cx,cy,s,pose,t,o={}){const q=Math.floor(t*8)/8,w=(f,a,p=0)=>Mat
  x.restore()}
 
 
-/* ---- real cells: the only colour on the page. Cut from the figures of the MorphoMix paper ---- */
+/* ---- real cells: the only colour on the page. ---- */
 const sheet=new Image,smear=new Image,CI={blastA:0,normA:1,normB:2,blastB:3,s0:4,s1:5,s2:6,s3:7,s4:8},sprites={};const cellsReady=new Promise(ok=>document.readyState==='complete'?ok():addEventListener('load',ok,{once:true})).then(()=>{sheet.src='cells.webp';smear.src='smear.webp';return Promise.all([sheet,smear].map(i=>i.decode().catch(()=>{})))});
 function sprite(name,line){const key=name+line;if(sprites[key])return sprites[key];const S=420,P=30,o=document.createElement('canvas');o.width=o.height=S+P*2;const x=o.getContext('2d'),i=CI[name],cut=(a,b)=>x.drawImage(sheet,i%3*S,Math.floor(i/3)*S,S,S,P+a,P+b,S,S);
  if(line){const ring=(c,d)=>{const t=document.createElement('canvas');t.width=t.height=S+P*2;const y=t.getContext('2d');for(let k=0;k<28;k++){const a=k/28*TAU;y.drawImage(sheet,i%3*S,Math.floor(i/3)*S,S,S,P+Math.cos(a)*d,P+Math.sin(a)*d,S,S)}y.globalCompositeOperation='source-in';y.fillStyle=c;y.fillRect(0,0,S+P*2,S+P*2);x.drawImage(t,0,0)};ring('#fff',20);ring('#000',9)}
@@ -539,7 +536,7 @@ const BIB=`@inproceedings{rafif2026crosssite,
 }`;
 $('cite').onclick=async()=>{let ok=true;try{await navigator.clipboard.writeText(BIB)}catch{ok=false}$('cite').textContent=ok?'Citation copied':'Copy was blocked';setTimeout(()=>$('cite').textContent='Copy citation',2200)};
 
-/* MorphoMix demo, on a real cell */
+/* stain demo, on a real cell */
 let sd=3,mo=false;const on=i=>$(i).getAttribute('aria-pressed')==='true';
 function white(x,w,cx,cy,d,rot){const q=x.getTransform().a,t=document.createElement('canvas');t.width=t.height=Math.ceil(d*2*q);const y=t.getContext('2d');y.scale(q,q);real(y,'blastA',d,d,d,rot,false);y.globalCompositeOperation='source-in';y.fillStyle='#fff';y.fillRect(0,0,d*2,d*2);x.drawImage(t,cx-d,cy-d,d*2,d*2)}
 function demo(){const R=rng(sd*31),[a,w]=size($('ca'),1600),[b]=size($('cb'),1600),st=['s0','s1','s2','s3','s4'][sd%5];a.fillStyle=b.fillStyle='#000';a.fillRect(0,0,w,w);b.fillRect(0,0,w,w);
